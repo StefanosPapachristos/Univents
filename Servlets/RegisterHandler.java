@@ -12,7 +12,8 @@ public class RegisterHandler extends HttpServlet {
 
     public void doPost(HttpServletRequest request , HttpServletResponse response)
         throws IOException, ServletException { 
-
+            
+            request.setCharacterEncoding("UTF-8");
             response.setContentType("text/html; charset=UTF-8");
             String name = request.getParameter("name");
             String surname = request.getParameter("surname");
