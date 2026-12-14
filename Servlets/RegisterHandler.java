@@ -48,13 +48,13 @@ public class RegisterHandler extends HttpServlet {
                 }
                 if ( !password.equals(confirm) ) {
                     request.setAttribute("error_message" , "Password and confirmation do not match.");
-                    request.getRequestDispatcher("/vscode_ismgroup19/JSPizz/register.jsp").forward(request, response);
+                    request.getRequestDispatcher("/JSPizz/register.jsp").forward(request, response);
                     return;
                 }
 
                 if (countErrors > 0) {
                     request.setAttribute("error_message", "Form has " + (countErrors == 1 ? "1 error" : countErrors + " errors"));
-                    request.getRequestDispatcher("/vscode_ismgroup19/register.jsp").forward(request, response);
+                    request.getRequestDispatcher("/JSPizz/register.jsp").forward(request, response);
                     return;
 
                 } else { 
@@ -64,11 +64,11 @@ public class RegisterHandler extends HttpServlet {
                    try {
                       userDAO.register(student);
                       request.setAttribute("student_obj", student);
-                      request.getRequestDispatcher("/vscode_ismgroup19/home.jsp").forward(request, response);
+                      request.getRequestDispatcher("/JSPizz/home.jsp").forward(request, response);
                       return;
                    } catch (Exception e) {
                        request.setAttribute("error_message", e.getMessage());
-                       request.getRequestDispatcher("/vscode_ismgroup19/register.jsp").forward(request, response);
+                       request.getRequestDispatcher("/JSPizz/register.jsp").forward(request, response);
                        return;
                    }
                 }
@@ -76,8 +76,8 @@ public class RegisterHandler extends HttpServlet {
 
             } catch (Exception e) {
                    
-                request.setAttribute("errorMessage", e.getMessage());
-                request.getRequestDispatcher("/vscode_ismgroup19/JSPizz/home .jsp").forward(request, response);
+                request.setAttribute("error_message", e.getMessage());
+                request.getRequestDispatcher("/JSPizz/home.jsp").forward(request, response);
                 return;                   
             }
      

@@ -42,7 +42,7 @@
 </head>
 
 <body>
-<%s
+<%
 	if (request.getAttribute("error_message") != null) {
 %>
 						<div class="alert alert-danger">

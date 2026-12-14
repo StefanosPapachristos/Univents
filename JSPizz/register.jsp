@@ -39,7 +39,7 @@
         </div>
 
     
-        <form class="form-horizontal" action="<%=request.getContextPath() %>/servlet/RegisterHandler" method="POST">
+        <form class="form-horizontal" action="<%=request.getContextPath() %>/servlet/Servlets.RegisterHandler" method="POST">
 
             <!-- Name -->
             <div class="form-group">
