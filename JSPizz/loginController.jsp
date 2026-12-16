@@ -1,5 +1,6 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
 <%@ page errorPage="appError.jsp" %>
+<%@ page import="Servlets.*"%>
 
 <%
     request.setCharacterEncoding("UTF-8");
@@ -9,18 +10,16 @@
     UserDAO uDao = new UserDAO();
 
     try {
-        Student user = uDao.authenticate(username, password);
+        User user = uDao.authenticate(username, password);
 
-        if (user != null) {
-            session.setAttribute("authenticated_user", user);
-            response.sendRedirect("home.jsp");
-            return;
-        } else {
-            request.setAttribute("error_message", "Wrong username or password");
-        }
+        session.setAttribute("authenticated_user", user);
+        response.sendRedirect("home.jsp");
+    
     } catch (Exception e) {
-        request.setAttribute("error_message", e.getMessage());
+        request.setAttribute("error_message", "Wrong username or password");
+%>    <jsp:forward page="login.jsp"
     }
+
 %>
 
 <jsp:forward page="login.jsp" />

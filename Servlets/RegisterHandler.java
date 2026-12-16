@@ -41,7 +41,7 @@ public class RegisterHandler extends HttpServlet {
                 if (email == null || !p.matcher(email).matches() ){
                         countErrors ++;
                 }
-                if (username == null || username.trim().length() < 5 ){
+                if (username == null || username.trim().length() < 2 ){
                         countErrors ++;
                 }
                 if (password == null || password.trim().length() == 0 ){
@@ -78,7 +78,7 @@ public class RegisterHandler extends HttpServlet {
             } catch (Exception e) {
                    
                 request.setAttribute("error_message", e.getMessage());
-                request.getRequestDispatcher("/JSPizz/home.jsp").forward(request, response);
+                request.getRequestDispatcher("/JSPizz/register.jsp").forward(request, response);
                 return;                   
             }
      

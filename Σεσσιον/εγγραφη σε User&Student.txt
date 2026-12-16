@@ -1,0 +1,102 @@
+﻿Όταν έχεις AUTO_INCREMENT στον πίνακα της βάσης δεδομένων, το πραγματικό id δεν υπάρχει ακόμα τη στιγμή που ο χρήστης συμπληρώνει τη φόρμα εγγραφής — το παράγει η MySQL μόλις εκτελεστεί το INSERT.
+Γι' αυτό, στην κλάση User (και αντίστοιχα στη Student), η πιο καθαρή πρακτική είναι να έχεις δύο constructors (Constructor Overloading): έναν χωρίς id (για τη στιγμή της εγγραφής) και έναν με id (για όταν διαβάζεις τον χρήστη από τη βάση, π.χ. στο authenticate ή στο findUser).
+1. Πώς φτιάχνεις τους 2 Constructors στην κλάση User.java (και Student.java)
+package univents; // ή το δικό σου package
+
+
+public class User {
+    private int id;
+    private String name;
+    private String surname;
+    private String email;
+    private String username;
+    private String password;
+
+
+    // 1. Constructor ΧΩΡΙΣ id (για το Register, πριν μπει στη βάση)
+    public User(String name, String surname, String email, String username, String password) {
+        this.id = 0; // Προσωρινή τιμή μέχρι να του δώσει ID η βάση
+        this.name = name;
+        this.surname = surname;
+        this.email = email;
+        this.username = username;
+        this.password = password;
+    }
+
+
+    // 2. Constructor ΜΕ id (όταν τον διαβάζεις από τη βάση με SELECT)
+    public User(int id, String name, String surname, String email, String username, String password) {
+        this.id = id;
+        this.name = name;
+        this.surname = surname;
+        this.email = email;
+        this.username = username;
+        this.password = password;
+    }
+
+
+    // Getters & Setters (μαζί με getId() και setId(int id))
+    public int getId() { return id; }
+    public void setId(int id) { this.id = id; }
+    // ... οι υπόλοιποι getters/setters
+}
+
+(Αν δεν θέλεις 2 constructors, μπορείς να έχεις μόνο αυτόν με το id και κατά το Register να περνάς 0, π.χ. new User(0, name, surname, email, username, password).)
+2. Τι βάζεις στο INSERT στο DAO / Service (UserDAO / StudentService)
+Στο SQL query INSERT, παραλείπεις εντελώς τη στήλη id από τη λίστα των στηλών, ώστε η MySQL να βάλει μόνη της τον επόμενο αριθμό AUTO_INCREMENT:
+
+
+String sql = "INSERT INTO users (name, surname, email, username, password) VALUES (?, ?, ?, ?, ?);";
+3. Πώς παίρνεις πίσω το αυτόματο id για να το βάλεις στο Session αμέσως μετά το Register
+Αν θέλεις ο χρήστης να μένει συνδεδεμένος αμέσως μετά την εγγραφή (session.setAttribute("authenticated_user", user)) και το αντικείμενο User στο session να έχει και το σωστό id από τη βάση (π.χ. για να αποθηκεύσεις αργότερα ποιος χρήστης δημιούργησε ένα event), έχεις δύο επιλογές:
+Επιλογή Α (Η πιο απλή & ασφαλής): Καλείς τη findUser ή authenticate αμέσως μετά το register
+// 1. Φτιάχνεις τον χρήστη χωρίς id (ή με id = 0)
+User newUser = new User(name, surname, email, username, password);
+
+
+// 2. Τον αποθηκεύεις στη βάση (η MySQL του δίνει AUTO_INCREMENT id)
+userDAO.register(newUser);
+
+
+// 3. Τον διαβάζεις ξανά από τη βάση ώστε να πάρεις το αντικείμενο ΜΕ το πραγματικό id
+User registeredUser = userDAO.findUser(username); // ή userDAO.authenticate(username, password)
+
+
+// 4. Βάζεις στο session το πλήρες αντικείμενο (που πλέον έχει το σωστό id)
+HttpSession session = request.getSession();
+session.setAttribute("authenticated_user", registeredUser);
+Επιλογή Β: Διαβάζεις το GENERATED_KEYS μέσα στην ίδια μέθοδο register(User user)
+stmt = con.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS);
+stmt.setString(1, user.getName());
+stmt.setString(2, user.getSurname());
+stmt.setString(3, user.getEmail());
+stmt.setString(4, user.getUsername());
+stmt.setString(5, user.getPassword());
+stmt.executeUpdate();
+
+
+// Παίρνεις το id που μόλις έφτιαξε η MySQL και το βάζεις στο αντικείμενο
+ResultSet generatedKeys = stmt.getGeneratedKeys();
+if (generatedKeys.next()) {
+    user.setId(generatedKeys.getInt(1));
+}
+
+Με την Επιλογή Β, το ίδιο αντικείμενο user που έφτιαξες με id = 0 ενημερώνεται αυτόματα με το πραγματικό id της βάσης μόλις τρέξει το register(user), και το βάζεις κατευθείαν στο session.
+4. Πώς διαβάζεις το id όταν κάνεις SELECT (Login / authenticate)
+Στη μέθοδο authenticate(username, password) (ή findUser), διαβάζεις τη στήλη id από το ResultSet με rs.getInt("id") και καλείς τον constructor με το id:
+
+
+if (rs.next()) {
+    return new User(
+        rs.getInt("id"),
+        rs.getString("name"),
+        rs.getString("surname"),
+        rs.getString("email"),
+        rs.getString("username"),
+        rs.getString("password")
+    );
+}
+Σημαντικό για τους δύο πίνακες (users και student)
+Αν έχεις δύο ξεχωριστούς πίνακες (users και student) στη βάση:
+* Αν ο student συνδέεται με τον users μέσω Foreign Key (π.χ. user_id στον πίνακα student που δείχνει στο users.id), πρέπει να κάνεις INSERT πρώτα στον users, να πάρεις το id που παρήγαγε το AUTO_INCREMENT (με έναν από τους 2 παραπάνω τρόπους), και μετά να περάσεις αυτό το user_id στο INSERT του πίνακα student.
+* Αντίθετα, αν και ο student έχει δικό του id AUTO_INCREMENT και συνδέονται μέσω username ή email, παραλείπεις το id και στα δύο INSERT.

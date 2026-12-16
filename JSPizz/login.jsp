@@ -48,8 +48,8 @@
 						<div class="alert alert-danger">
 							<%=(String)request.getAttribute("error_message") %>
 						</div>
-<%
-	}
+
+<% } %>
     <div class="center-wrapper">
         <div class="login-card">
             
@@ -58,7 +58,7 @@
             </h2>
 
             <!-- Φόρμα Login -->
-            <form class="form-signin" method="POST" action="login_controller.jsp"></form>
+            <form class="form-signin" method="POST" action="loginController.jsp">
 
                 <!-- Username -->
                 <div class="form-group">

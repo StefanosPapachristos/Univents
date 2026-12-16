@@ -1,7 +1,8 @@
 package Servlets;
 
 public class Student {
-
+    
+    private String id;
     private String name;
     private String surname;
     private String email;
@@ -22,6 +23,8 @@ public class Student {
         this.username = username;
         this.password = password;
     }
+
+    
 
     /* Setterd & Getters */
  

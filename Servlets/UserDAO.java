@@ -106,7 +106,7 @@ public class UserDAO {
 	 * @return Student, the Student object
 	 * @throws Exception, if the credentials are not valid
 	 */
-	public Student authenticate(String username, String password) throws Exception {
+	public User authenticate(String username, String password) throws Exception {
 
 		DB db = new DB();
 		Connection con = null;
@@ -125,7 +125,7 @@ public class UserDAO {
 				throw new Exception("Wrong username or password");
 			}
 
-			Student user = new Student(rs.getString("firstname"),
+			User user = new User(rs.getString("firstname"),
 					rs.getString("lastname"),
 					rs.getString("email"),
 					username,
