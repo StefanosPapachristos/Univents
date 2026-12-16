@@ -4,200 +4,185 @@ import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
 
-
-
 public class UserDAO {
 
-	/**
-	 * This method returns a List with all Users
-	 *
-	 * @return List<Student>
-	 */
-	public List<Student> getUsers() throws Exception {
+    public List<Student> getUsers() throws Exception {
+        DB db = new DB();
+        Connection con = null;
+        String sql = "SELECT * FROM student;";
+        List<Student> users = new ArrayList<Student>();
 
+        try {
+            con = db.getConnection();
+            PreparedStatement stmt = con.prepareStatement(sql);
+            ResultSet rs = stmt.executeQuery();
 
-		DB db = new DB();
-		Connection con = null;
-		String sql = "SELECT * FROM users_univents;";
-		List<Student> users = new ArrayList<Student>();
+            while (rs.next()) {
+                users.add(new Student(
+                        rs.getInt("id"),
+                        rs.getString("name"),
+                        rs.getString("surname"),
+                        rs.getString("email"),
+                        rs.getString("username"),
+                        rs.getString("password")));
+            }
 
-		try {
-			con = db.getConnection();
-			PreparedStatement stmt = con.prepareStatement(sql);
-			ResultSet rs = stmt.executeQuery();
+            rs.close();
+            stmt.close();
+            return users;
 
-			while (rs.next()) {
-				users.add(new Student(rs.getString("firstname"),
-						rs.getString("lastname"),
-						rs.getString("email"),
-						rs.getString("username"),
-						rs.getString("password")));
-			}
+        } catch (Exception e) {
+            throw new Exception(e.getMessage());
+        } finally {
+            try {
+                db.close();
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+        }
+    }
 
-			rs.close();
-			stmt.close();
-			return users;
+    public Student findUser(String username) throws Exception {
+        DB db = new DB();
+        Connection con = null;
+        String sql = "SELECT * FROM student WHERE username=?;";
 
-		} catch (Exception e) {
-			throw new Exception(e.getMessage());
-		} finally {
-			try {
-				db.close();
-			} catch (Exception e) {
-				e.printStackTrace();
-			}
-		}
+        try {
+            con = db.getConnection();
+            PreparedStatement stmt = con.prepareStatement(sql);
+            stmt.setString(1, username);
+            ResultSet rs = stmt.executeQuery();
 
-	} //End of getUsers
+            if (!rs.next()) {
+                rs.close();
+                stmt.close();
+                return null;
+            }
 
-	/**
-	 * Search user by username
-	 *
-	 * @param username, String
-	 * @return Student, the Student object or null
-	 * @throws Exception
-	 */
-	public Student findUser(String username) throws Exception {
+            Student student = new Student(
+                    rs.getInt("id"),
+                    rs.getString("name"),
+                    rs.getString("surname"),
+                    rs.getString("email"),
+                    rs.getString("username"),
+                    rs.getString("password"));
 
+            rs.close();
+            stmt.close();
+            return student;
 
-		DB db = new DB();
-		Connection con = null;
-		String sql = "SELECT * FROM users_univents WHERE username=?;";
+        } catch (Exception e) {
+            throw new Exception(e.getMessage());
+        } finally {
+            try {
+                db.close();
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+        }
+    }
 
-		try {
-			con = db.getConnection();
-			PreparedStatement stmt = con.prepareStatement(sql);
-			stmt.setString(1, username);
-			ResultSet rs = stmt.executeQuery();
+    public User authenticate(String username, String password) throws Exception {
+        DB db = new DB();
+        Connection con = null;
+        String sql = "SELECT * FROM user WHERE username=? AND password=?;";
 
-			if (!rs.next()) {
-				rs.close();
-				stmt.close();
-				throw new Exception("This Username already exists");
-			}
+        try {
+            con = db.getConnection();
+            PreparedStatement stmt = con.prepareStatement(sql);
+            stmt.setString(1, username);
+            stmt.setString(2, password);
+            ResultSet rs = stmt.executeQuery();
 
-			Student user = new Student(rs.getString("firstname"),
-					rs.getString("lastname"),
-					rs.getString("email"),
-					rs.getString("username"),
-					rs.getString("password"));
+            if (!rs.next()) {
+                rs.close();
+                stmt.close();
+                throw new Exception("Wrong username or password");
+            }
 
-			rs.close();
-			stmt.close();
-			return user;
+            // Constructor ΜΕ id από τη βάση
+            User user = new User(
+                    rs.getInt("id"),
+                    rs.getString("name"),
+                    rs.getString("surname"),
+                    rs.getString("email"),
+                    rs.getString("username"),
+                    rs.getString("password"));
 
-		} catch (Exception e) {
-			throw new Exception(e.getMessage());
-		} finally {
-			try {
-				db.close();
-			} catch (Exception e) {
-				e.printStackTrace();
-			}
-		}
+            rs.close();
+            stmt.close();
+            return user;
 
-	} //End of findUser
+        } catch (Exception e) {
+            throw new Exception(e.getMessage());
+        } finally {
+            try {
+                db.close();
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+        }
+    }
 
-	/**
-	 * This method is used to authenticate a user.
-	 *
-	 * @param username, String
-	 * @param password, String
-	 * @return Student, the Student object
-	 * @throws Exception, if the credentials are not valid
-	 */
-	public User authenticate(String username, String password) throws Exception {
+    public void register(Student student) throws Exception {
+        DB db = new DB();
+        Connection con = null;
+        String checkSql = "SELECT * FROM user WHERE username=? OR email=?;";
+        String insertUserSql = "INSERT INTO user (name, surname, email, username, password) VALUES (?, ?, ?, ?, ?);";
+        String insertStudentSql = "INSERT INTO student (id, name, surname, email, username, password) VALUES (?, ?, ?, ?, ?, ?);";
 
-		DB db = new DB();
-		Connection con = null;
-		String sql = "SELECT * FROM users_univents WHERE username=? AND password=?;";
+        try {
+            con = db.getConnection();
 
-		try {
-			con = db.getConnection();
-			PreparedStatement stmt = con.prepareStatement(sql);
-			stmt.setString(1, username);
-			stmt.setString(2, password);
-			ResultSet rs = stmt.executeQuery();
+            // 1. Έλεγχος αν υπάρχει ήδη username ή email
+            PreparedStatement checkStmt = con.prepareStatement(checkSql);
+            checkStmt.setString(1, student.getUsername());
+            checkStmt.setString(2, student.getEmail());
+            ResultSet rs = checkStmt.executeQuery();
 
-			if (!rs.next()) {
-				rs.close();
-				stmt.close();
-				throw new Exception("Wrong username or password");
-			}
+            if (rs.next()) {
+                rs.close();
+                checkStmt.close();
+                throw new Exception("Sorry, username or email already registered");
+            }
+            rs.close();
+            checkStmt.close();
 
-			User user = new User(rs.getString("firstname"),
-					rs.getString("lastname"),
-					rs.getString("email"),
-					username,
-					password);
+            // 2. Εισαγωγή στον πίνακα user και ανάκτηση του AUTO_INCREMENT id
+            PreparedStatement insertUserStmt = con.prepareStatement(insertUserSql, Statement.RETURN_GENERATED_KEYS);
+            insertUserStmt.setString(1, student.getName());
+            insertUserStmt.setString(2, student.getSurname());
+            insertUserStmt.setString(3, student.getEmail());
+            insertUserStmt.setString(4, student.getUsername());
+            insertUserStmt.setString(5, student.getPassword());
+            insertUserStmt.executeUpdate();
 
-			rs.close();
-			stmt.close();
-			return user;
+            ResultSet generatedKeys = insertUserStmt.getGeneratedKeys();
+            if (generatedKeys.next()) {
+                student.setId(generatedKeys.getInt(1));
+            }
+            generatedKeys.close();
+            insertUserStmt.close();
 
-		} catch (Exception e) {
-			throw new Exception(e.getMessage());
-		} finally {
-			try {
-				db.close();
-			} catch (Exception e) {
-				e.printStackTrace();
-			}
-		}
+            // 3. Εισαγωγή στον πίνακα student με το ίδιο id
+            PreparedStatement insertStudentStmt = con.prepareStatement(insertStudentSql);
+            insertStudentStmt.setInt(1, student.getId());
+            insertStudentStmt.setString(2, student.getName());
+            insertStudentStmt.setString(3, student.getSurname());
+            insertStudentStmt.setString(4, student.getEmail());
+            insertStudentStmt.setString(5, student.getUsername());
+            insertStudentStmt.setString(6, student.getPassword());
+            insertStudentStmt.executeUpdate();
+            insertStudentStmt.close();
 
-	} //End of authenticate
-
-	/**
-	 * Register/create new Student.
-	 *
-	 * @param user, Student
-	 * @throws Exception, if encounter any error.
-	 */
-	public void register(Student user) throws Exception {
-
-
-		DB db = new DB();
-		Connection con = null;
-		String checkSql = "SELECT * FROM users_univents WHERE username=? OR email=?;";
-		String insertSql = "INSERT INTO users_univents (username, firstname, lastname, email, password) VALUES (?, ?, ?, ?, ?);";
-
-		try {
-			con = db.getConnection();
-
-			// 1. Έλεγχος αν υπάρχει ήδη username ή email
-			PreparedStatement checkStmt = con.prepareStatement(checkSql);
-			checkStmt.setString(1, user.getUsername());
-			checkStmt.setString(2, user.getEmail());
-			ResultSet rs = checkStmt.executeQuery();
-
-			if (rs.next()) {
-				rs.close();
-				checkStmt.close();
-				throw new Exception("Sorry, username or email already registered");
-			}
-			rs.close();
-			checkStmt.close();
-
-			// 2. Εισαγωγή του νέου χρήστη
-			PreparedStatement insertStmt = con.prepareStatement(insertSql);
-			insertStmt.setString(1, user.getUsername());
-			insertStmt.setString(2, user.getName());
-			insertStmt.setString(3, user.getSurname());
-			insertStmt.setString(4, user.getEmail());
-			insertStmt.setString(5, user.getPassword());
-			insertStmt.executeUpdate();
-			insertStmt.close();
-
-		} catch (Exception e) {
-			throw new Exception(e.getMessage());
-		} finally {
-			try {
-				db.close();
-			} catch (Exception e) {
-				e.printStackTrace();
-			}
-		}
-
-	}//end of register
-
-} //End of class
+        } catch (Exception e) {
+            throw new Exception(e.getMessage());
+        } finally {
+            try {
+                db.close();
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+        }
+    }
+}
