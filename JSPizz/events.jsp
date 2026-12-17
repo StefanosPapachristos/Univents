@@ -1,5 +1,6 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
 <%@ page errorPage="appError.jsp" %>
+<%@ page import="Servlets.*" %>
 <%@ include file="authentication_guard.jsp" %>
 <!DOCTYPE html>
 <html lang="en">
@@ -36,10 +37,16 @@
                 <li><a href="opportunities.jsp">Opportunities</a></li>
             </ul>
 
-            <div class="navbar-right" style="margin-right: 15px;">
-                <p class="navbar-text" style="margin: 0; padding-top: 8px;">
-                    <img src="https://via.placeholder.com/34" alt="Profile" class="img-circle" style="border: 1px solid #fff;">
+        <div class="navbar-right" style="margin-right: 15px;">
+<%
+    User navUser = (User) session.getAttribute("authenticated_user");
+%>
+                <p class="navbar-text" style="display: inline-block; margin-right: 10px;">
+                    <span class="glyphicon glyphicon-user"></span> Signed in as <b><%= navUser.getUsername() %></b>
                 </p>
+                <a href="logout.jsp" class="btn btn-default navbar-btn">
+                    <span class="glyphicon glyphicon-log-out"></span> Sign out
+                </a>
             </div>
 
         </div>
