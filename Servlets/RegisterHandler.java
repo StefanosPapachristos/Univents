@@ -11,8 +11,8 @@ import javax.servlet.http.HttpServletResponse;
 public class RegisterHandler extends HttpServlet {
 
     public void doPost(HttpServletRequest request , HttpServletResponse response)
-        throws IOException, ServletException { 
-            
+        throws IOException, ServletException {
+
             request.setCharacterEncoding("UTF-8");
             response.setContentType("text/html; charset=UTF-8");
             String name = request.getParameter("name");
@@ -24,11 +24,11 @@ public class RegisterHandler extends HttpServlet {
 
             int countErrors = 0;
              try {
-                
-                if ( name == null && surname == null && email == null && username == null && password == null && confirm == null ) {        
-                       throw new Exception("No parameters specified!");       
+
+                if ( name == null && surname == null && email == null && username == null && password == null && confirm == null ) {
+                       throw new Exception("No parameters specified!");
                 }
-                
+
                 if (name == null || name.trim().length() == 0 ){
                         countErrors ++;
                 }
@@ -47,7 +47,7 @@ public class RegisterHandler extends HttpServlet {
                 if (password == null || password.trim().length() == 0 ){
                         countErrors ++;
                 }
-                if ( !password.equals(confirm) ) {
+                if ( password != null && !password.equals(confirm) ) {
                     request.setAttribute("error_message" , "Password and confirmation do not match.");
                     request.getRequestDispatcher("/JSPizz/register.jsp").forward(request, response);
                     return;
@@ -58,14 +58,14 @@ public class RegisterHandler extends HttpServlet {
                     request.getRequestDispatcher("/JSPizz/register.jsp").forward(request, response);
                     return;
 
-                } else { 
+                } else {
                    Student student = new Student(name, surname, email, username, password);
                    UserDAO userDAO = new UserDAO();
 
                    try {
                       userDAO.register(student);
-                      request.setAttribute("student_obj", student);
-                      request.getRequestDispatcher("/JSPizz/home.jsp").forward(request, response);
+                      request.setAttribute("success_message", "Registration completed! You can now sign in.");
+                      request.getRequestDispatcher("/JSPizz/login.jsp").forward(request, response);
                       return;
                    } catch (Exception e) {
                        request.setAttribute("error_message", e.getMessage());
@@ -73,18 +73,18 @@ public class RegisterHandler extends HttpServlet {
                        return;
                    }
                 }
-                
+
 
             } catch (Exception e) {
-                   
+
                 request.setAttribute("error_message", e.getMessage());
                 request.getRequestDispatcher("/JSPizz/register.jsp").forward(request, response);
-                return;                   
+                return;
             }
-     
+
         }
-        
+
     }
 
-     
+
 
