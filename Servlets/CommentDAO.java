@@ -30,8 +30,8 @@ public class CommentDAO {
 
 		String sql = "SELECT c.comment_id, c.comment_text, c.comment_date, c.student_id, "
 				+ "c.event_id, s.name, s.surname "
-				+ "FROM comment c JOIN student s ON c.student_id = s.user_id "
-				+ "WHERE c.event_id = ? ORDER BY c.comment_date DESC";
+				+ "FROM comment c JOIN student s ON c.student_id = s.id "
+				+ "WHERE c.event_id = ? ORDER BY c.comment_date DESC, c.comment_id DESC";
 
 		try {
 			con = db.getConnection();

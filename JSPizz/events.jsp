@@ -59,7 +59,6 @@
             <h1>Upcoming Events</h1>
         </div>
 
-        <!-- Event Card 1: Panathenea -->
         <div class="panel panel-default">
             <div class="panel-heading">
                 <h3 class="panel-title" style="font-weight: bold;">Panathenea</h3>
@@ -68,20 +67,11 @@
             <div class="panel-body">
                 <p>Το ετήσιο πολιτιστικό και αθλητικό φεστιβάλ με διαγωνισμούς, εκθέσεις και live performances στο κέντρο της Αθήνας.</p>
             </div>
-            <div class="panel-footer">
-                <button type="button" class="btn btn-default btn-sm">
-                    <span class="glyphicon glyphicon-heart"></span> Like
-                </button>
-                <button type="button" class="btn btn-default btn-sm">
-                    <span class="glyphicon glyphicon-comment"></span> View Comments (12)
-                </button>
-                <button type="button" class="btn btn-default btn-sm">
-                    <span class="glyphicon glyphicon-pencil"></span> Add Comment
-                </button>
-            </div>
+            <jsp:include page="commentsSection.jsp">
+                <jsp:param name="cardEventId" value="1"/>
+            </jsp:include>
         </div>
 
-        <!-- Event Card 2: TechBiz -->
         <div class="panel panel-default">
             <div class="panel-heading">
                 <h3 class="panel-title" style="font-weight: bold;">TechBiz</h3>
@@ -90,17 +80,9 @@
             <div class="panel-body">
                 <p>Συνέδριο καινοτομίας και επιχειρηματικότητας. Γνωρίστε startups, επενδυτές και τις τελευταίες τεχνολογικές τάσεις.</p>
             </div>
-            <div class="panel-footer">
-                <button type="button" class="btn btn-default btn-sm">
-                    <span class="glyphicon glyphicon-heart"></span> Like
-                </button>
-                <button type="button" class="btn btn-default btn-sm">
-                    <span class="glyphicon glyphicon-comment"></span> View Comments (8)
-                </button>
-                <button type="button" class="btn btn-default btn-sm">
-                    <span class="glyphicon glyphicon-pencil"></span> Add Comment
-                </button>
-            </div>
+            <jsp:include page="commentsSection.jsp">
+                <jsp:param name="cardEventId" value="2"/>
+            </jsp:include>
         </div>
 
     </div>
