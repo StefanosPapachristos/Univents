@@ -57,7 +57,6 @@
 			<%=(String)request.getAttribute("success_message") %>
 		</div>
 <% } %>
-    <div class="center-wrapper">  ← αυτό υπάρχει ήδη, μένει όπως είναι
     <div class="center-wrapper">
         <div class="login-card">
 
@@ -66,7 +65,7 @@
             </h2>
 
             <!-- Φόρμα Login -->
-            <form class="form-signin" method="POST" action="<%=request.getContextPath() %>/JSPizz/loginController.jsp"></form>
+            <form class="form-signin" method="POST" action="<%=request.getContextPath() %>/JSPizz/loginController.jsp">
 
                 <!-- Username -->
                 <div class="form-group">
@@ -95,7 +94,7 @@
 
                 <!-- Σύνδεσμος Εγγραφής -->
                 <div class="text-center" style="margin-top: 20px;">
-                   <a href="<%=request.getContextPath() %>/JSPizz/register.jsp" style="color: #337ab7; font-weight: 500; text-decoration: underline;"></a>
+                   <a href="<%=request.getContextPath() %>/JSPizz/register.jsp" style="color: #337ab7; font-weight: 500; text-decoration: underline;">
                         Δεν έχεις κάνει λογαριασμό;
                     </a>
                 </div>
