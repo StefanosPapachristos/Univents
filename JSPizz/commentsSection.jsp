@@ -1,25 +1,17 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
 <%@ page errorPage="appError.jsp" %>
 <%@ page import="Servlets.Comment, Servlets.CommentDAO, java.util.List, java.text.SimpleDateFormat" %>
-<%!
-	private String esc(String s) {
-		if (s == null) {
-			return "";
-		}
-		return s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
-				.replace("\"", "&quot;").replace("'", "&#39;");
-	}
-%>
 <%
 	String id = request.getParameter("cardEventId");
 	int eventId = Integer.parseInt(id);
+	String returnPage = request.getParameter("returnPage");
 
 	CommentDAO commentDAO = new CommentDAO();
 	List<Comment> comments = commentDAO.getCommentsByEvent(eventId);
 	SimpleDateFormat dateTimeFmt = new SimpleDateFormat("dd/MM/yyyy HH:mm");
 %>
             <div class="panel-footer">
-                <button type="button" class="btn btn-default btn-sm" disabled title="Coming soon">
+                <button type="button" class="btn btn-default btn-sm">
                     <span class="glyphicon glyphicon-heart"></span> Like
                 </button>
                 <button type="button" class="btn btn-default btn-sm" data-toggle="collapse" data-target="#comments-<%= id %>">
@@ -41,9 +33,9 @@
 	for (Comment c : comments) {
 %>
                     <li class="list-group-item">
-                        <strong><%= esc(c.getAuthorName()) %></strong>
+                        <strong><%= c.getAuthorName() %></strong>
                         <small class="text-muted pull-right"><%= dateTimeFmt.format(c.getCommentDate()) %></small>
-                        <p style="margin: 5px 0 0 0;"><%= esc(c.getCommentText()) %></p>
+                        <p style="margin: 5px 0 0 0;"><%= c.getCommentText() %></p>
                     </li>
 <%
 	}
@@ -55,6 +47,7 @@
                 <div class="panel-body">
                     <form method="POST" action="saveCommentController.jsp">
                         <input type="hidden" name="eventId" value="<%= id %>">
+                        <input type="hidden" name="returnPage" value="<%= returnPage %>">
                         <div class="form-group">
                             <textarea class="form-control" name="commentText" rows="3" placeholder="Γράψε ένα σχόλιο..." required></textarea>
                         </div>

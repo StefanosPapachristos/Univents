@@ -68,17 +68,10 @@
             <div class="panel-body">
                 <p>Γίνε μέλος του <strong>ThinkBiz</strong> και βοήθησε στην οργάνωση του <strong>clickbiz</strong>, ένα event για το μάρκετινγκ!</p>
             </div>
-            <div class="panel-footer">
-                <button type="button" class="btn btn-default btn-sm">
-                    <span class="glyphicon glyphicon-heart"></span> Like
-                </button>
-                <button type="button" class="btn btn-default btn-sm">
-                    <span class="glyphicon glyphicon-comment"></span> View Comments (14)
-                </button>
-                <button type="button" class="btn btn-default btn-sm">
-                    <span class="glyphicon glyphicon-pencil"></span> Add Comment
-                </button>
-            </div>
+            <jsp:include page="commentsSection.jsp">
+                <jsp:param name="cardEventId" value="5"/>
+                <jsp:param name="returnPage" value="opportunities.jsp"/>
+            </jsp:include>
         </div>
 
         <!-- Opportunity Card 2: TEDx -->
@@ -90,17 +83,10 @@
             <div class="panel-body">
                 <p>Γίνε μέλος της οργανωτικής ομάδας του <strong>TEDx</strong> και ζήσε την εμπειρία διοργάνωσης ενός κορυφαίου συνεδρίου ιδεών και έμπνευσης.</p>
             </div>
-            <div class="panel-footer">
-                <button type="button" class="btn btn-default btn-sm">
-                    <span class="glyphicon glyphicon-heart"></span> Like
-                </button>
-                <button type="button" class="btn btn-default btn-sm">
-                    <span class="glyphicon glyphicon-comment"></span> View Comments (28)
-                </button>
-                <button type="button" class="btn btn-default btn-sm">
-                    <span class="glyphicon glyphicon-pencil"></span> Add Comment
-                </button>
-            </div>
+            <jsp:include page="commentsSection.jsp">
+                <jsp:param name="cardEventId" value="6"/>
+                <jsp:param name="returnPage" value="opportunities.jsp"/>
+            </jsp:include>
         </div>
 
     </div>

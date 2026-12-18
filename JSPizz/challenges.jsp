@@ -71,17 +71,10 @@
             <div class="panel-body">
                 <p>48ωρος διαγωνισμός προγραμματισμού με στόχο την ανάπτυξη λύσεων πράσινης ενέργειας με χρήση τεχνητής νοημοσύνης.</p>
             </div>
-            <div class="panel-footer">
-                <button type="button" class="btn btn-default btn-sm">
-                    <span class="glyphicon glyphicon-heart"></span> Like
-                </button>
-                <button type="button" class="btn btn-default btn-sm">
-                    <span class="glyphicon glyphicon-comment"></span> View Comments (19)
-                </button>
-                <button type="button" class="btn btn-default btn-sm">
-                    <span class="glyphicon glyphicon-pencil"></span> Add Comment
-                </button>
-            </div>
+            <jsp:include page="commentsSection.jsp">
+                <jsp:param name="cardEventId" value="3"/>
+                <jsp:param name="returnPage" value="challenges.jsp"/>
+            </jsp:include>
         </div>
 
         <!-- Challenge Card 2 -->
@@ -93,17 +86,10 @@
             <div class="panel-body">
                 <p>Ανάλυση πραγματικού case study εταιρείας λιανικού εμπορίου και παρουσίαση στρατηγικού πλάνου σε κριτική επιτροπή στελεχών.</p>
             </div>
-            <div class="panel-footer">
-                <button type="button" class="btn btn-default btn-sm">
-                    <span class="glyphicon glyphicon-heart"></span> Like
-                </button>
-                <button type="button" class="btn btn-default btn-sm">
-                    <span class="glyphicon glyphicon-comment"></span> View Comments (5)
-                </button>
-                <button type="button" class="btn btn-default btn-sm">
-                    <span class="glyphicon glyphicon-pencil"></span> Add Comment
-                </button>
-            </div>
+            <jsp:include page="commentsSection.jsp">
+                <jsp:param name="cardEventId" value="4"/>
+                <jsp:param name="returnPage" value="challenges.jsp"/>
+            </jsp:include>
         </div>
 
     </div>

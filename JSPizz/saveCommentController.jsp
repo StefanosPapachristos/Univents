@@ -8,6 +8,7 @@
 	User user = (User) session.getAttribute("authenticated_user");
 	String commentText = request.getParameter("commentText");
 	int eventId = Integer.parseInt(request.getParameter("eventId"));
+	String returnPage = request.getParameter("returnPage");
 
 	if (commentText == null || commentText.trim().length() == 0) {
 		throw new Exception("Το σχόλιο δεν μπορεί να είναι κενό.");
@@ -16,5 +17,9 @@
 	Comment comment = new Comment(0, commentText.trim(), null, user.getId(), eventId, null);
 	new CommentDAO().addComment(comment);
 
-	response.sendRedirect("events.jsp");
+	if (!"challenges.jsp".equals(returnPage) && !"opportunities.jsp".equals(returnPage)) {
+		returnPage = "events.jsp";
+	}
+
+	response.sendRedirect(returnPage);
 %>

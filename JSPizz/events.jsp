@@ -69,6 +69,7 @@
             </div>
             <jsp:include page="commentsSection.jsp">
                 <jsp:param name="cardEventId" value="1"/>
+                <jsp:param name="returnPage" value="events.jsp"/>
             </jsp:include>
         </div>
 
@@ -82,6 +83,7 @@
             </div>
             <jsp:include page="commentsSection.jsp">
                 <jsp:param name="cardEventId" value="2"/>
+                <jsp:param name="returnPage" value="events.jsp"/>
             </jsp:include>
         </div>
 
