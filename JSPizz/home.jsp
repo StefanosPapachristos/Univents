@@ -24,13 +24,11 @@
     <nav class="navbar navbar-inverse navbar-fixed-top">
         <div class="container-fluid">
 
-
             <div class="navbar-header">
-                <a href="#" class="btn btn-default navbar-btn" style="margin-left: 15px;">
+                <a href="calendar.jsp" class="btn btn-default navbar-btn" style="margin-left: 15px;">
                     <span class="glyphicon glyphicon-calendar"></span> Calendar
                 </a>
             </div>
-
 
             <ul class="nav navbar-nav">
                 <li class="active"><a href="home.jsp">Home</a></li>
@@ -55,7 +53,6 @@
     </nav>
 
     <div class="container text-center" style="margin-top: 120px;">
-
 
         <div class="row">
             <div class="col-xs-12">
