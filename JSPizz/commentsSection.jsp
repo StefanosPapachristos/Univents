@@ -5,6 +5,7 @@
 	String id = request.getParameter("cardEventId");
 	int eventId = Integer.parseInt(id);
 	String returnPage = request.getParameter("returnPage");
+	boolean saved = "true".equals(request.getParameter("saved"));
 
 	CommentDAO commentDAO = new CommentDAO();
 	List<Comment> comments = commentDAO.getCommentsByEvent(eventId);
@@ -20,6 +21,16 @@
                 <button type="button" class="btn btn-default btn-sm" data-toggle="collapse" data-target="#add-comment-<%= id %>">
                     <span class="glyphicon glyphicon-pencil"></span> Add Comment
                 </button>
+
+                <!-- Κουμπί Ημερολογίου -->
+                <form method="POST" action="calendarController.jsp" style="display: inline;">
+                    <input type="hidden" name="event_id" value="<%= id %>">
+                    <input type="hidden" name="return_page" value="<%= returnPage %>">
+                    <button type="submit" class="btn <%= saved ? "btn-success" : "btn-default" %> btn-sm"
+                            title="<%= saved ? "Αφαίρεση από το Ημερολόγιο" : "Προσθήκη στο Ημερολόγιο" %>">
+                        📅 <%= saved ? "Saved" : "" %>
+                    </button>
+                </form>
             </div>
 
             <div id="comments-<%= id %>" class="collapse">

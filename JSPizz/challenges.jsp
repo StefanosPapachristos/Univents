@@ -79,27 +79,11 @@
             <div class="panel-body">
                 <p><%= ev.getDescription() %></p>
             </div>
-            <div class="panel-footer">
-                <button type="button" class="btn btn-default btn-sm">
-                    <span class="glyphicon glyphicon-heart"></span> Like
-                </button>
-                <button type="button" class="btn btn-default btn-sm">
-                    <span class="glyphicon glyphicon-comment"></span> View Comments
-                </button>
-                <button type="button" class="btn btn-default btn-sm">
-                    <span class="glyphicon glyphicon-pencil"></span> Add Comment
-                </button>
-
-                <!-- Κουμπί Emoji Ημερολογίου -->
-                <form method="POST" action="calendarController.jsp" style="display: inline;">
-                    <input type="hidden" name="event_id" value="<%= ev.getEventId() %>">
-                    <input type="hidden" name="return_page" value="challenges.jsp">
-                    <button type="submit" class="btn <%= saved ? "btn-success" : "btn-default" %> btn-sm"
-                            title="<%= saved ? "Αφαίρεση από το Ημερολόγιο" : "Προσθήκη στο Ημερολόγιο" %>">
-                        📅 <%= saved ? "Saved" : "" %>
-                    </button>
-                </form>
-            </div>
+            <jsp:include page="commentsSection.jsp">
+                <jsp:param name="cardEventId" value="<%= String.valueOf(ev.getEventId()) %>"/>
+                <jsp:param name="returnPage" value="challenges.jsp"/>
+                <jsp:param name="saved" value="<%= String.valueOf(saved) %>"/>
+            </jsp:include>
         </div>
         <% } %>
 
