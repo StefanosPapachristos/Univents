@@ -7,7 +7,7 @@
     User loggedUser = (User) session.getAttribute("authenticated_user");
     EventDAO eventDAO = new EventDAO();
     BookmarkDAO bookmarkDAO = new BookmarkDAO();
-    List<Event> events = eventDAO.getEventsByType("volunteering");
+    List<Event> events = eventDAO.getEventsByType("challenge");
     SimpleDateFormat sdf = new SimpleDateFormat("dd/MM/yyyy");
 %>
 
