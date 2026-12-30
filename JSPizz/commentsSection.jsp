@@ -12,9 +12,6 @@
 	SimpleDateFormat dateTimeFmt = new SimpleDateFormat("dd/MM/yyyy HH:mm");
 %>
             <div class="panel-footer">
-                <button type="button" class="btn btn-default btn-sm">
-                    <span class="glyphicon glyphicon-heart"></span> Like
-                </button>
                 <button type="button" class="btn btn-default btn-sm" data-toggle="collapse" data-target="#comments-<%= id %>">
                     <span class="glyphicon glyphicon-comment"></span> View Comments (<%= comments.size() %>)
                 </button>
