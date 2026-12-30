@@ -78,6 +78,13 @@
             </div>
             <div class="panel-body">
                 <p><%= ev.getDescription() %></p>
+                <% if (ev.getOrganizerSocialMedia() != null && !ev.getOrganizerSocialMedia().trim().isEmpty()) { %>
+                    <p class="text-muted">
+                        <span class="glyphicon glyphicon-link"></span>
+                        <%= ev.getOrganizerName() != null ? ev.getOrganizerName() + ":" : "" %>
+                        <a href="<%= ev.getOrganizerSocialMedia() %>" target="_blank"><%= ev.getOrganizerSocialMedia() %></a>
+                    </p>
+                <% } %>
             </div>
             <jsp:include page="commentsSection.jsp">
                 <jsp:param name="cardEventId" value="<%= String.valueOf(ev.getEventId()) %>"/>
